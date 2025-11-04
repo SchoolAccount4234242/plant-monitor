@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /{document=**} {
+      allow read: if true;   // dashboard can read
+      allow write: if false; // only Functions/Admin SDK write
+    }
+  }
+}
+
